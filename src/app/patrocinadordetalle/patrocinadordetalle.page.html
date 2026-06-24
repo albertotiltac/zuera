@@ -1,0 +1,41 @@
+
+<ion-header [translucent]="true" [ngStyle]="global.cabecera_titulo()">
+  <ion-toolbar [ngStyle]="global.cabecera_titulo()">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="texto_titulo">{{ menu.titulo }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content [ngStyle]="global.estilo_cuerpo()" padding>
+  <div style="padding: 16px;">
+  <h2>{{patrocinador.descripcion}}</h2>
+  <p [ngStyle]="global.fuente_texto2()">{{patrocinador.etiqueta}}</p>
+  <div *ngIf="patrocinador.imagen" class="box" style="text-align: center;" >
+    <img [src]="patrocinador.imagen" style="width: auto;padding-left: 0px;
+        padding-right: 0px;border-radius: 10px;">
+
+  </div>
+  <p [innerHTML]="patrocinador.texto"></p>
+
+    <ion-button  center *ngIf="patrocinador.direccion"  style="border: 1px solid #e6e6e6;
+    margin-bottom: 10px;"  expand="full" size="large" [ngStyle]="global.boton_nuevo_v2()">
+      <ion-icon name="home" item-start style="    margin-right: 10px;"></ion-icon><p>{{patrocinador.direccion}}</p>
+    </ion-button>
+    <ion-button  center *ngIf="patrocinador.telefono" (click)="irlink(5,patrocinador.telefono)" style="border: 1px solid #e6e6e6;
+    margin-bottom: 10px;" expand="full" size="large" [ngStyle]="global.boton_nuevo_v2()">
+      <ion-icon name="call" item-start style="    margin-right: 10px;"></ion-icon><p>{{patrocinador.telefono}}</p>
+    </ion-button>
+    <ion-button  center *ngIf="patrocinador.email" (click)="irlink(4,patrocinador.email)" style="    border: 1px solid #e6e6e6;
+    margin-bottom: 10px;" expand="full" size="large" [ngStyle]="global.boton_nuevo_v2()">
+      <ion-icon name="mail" item-start style="    margin-right: 10px;"></ion-icon><p>{{patrocinador.email}}</p></ion-button>
+    <ion-button  center *ngIf="patrocinador.link" (click)="irlink(1,patrocinador.link)"
+    style="    border: 1px solid #e6e6e6;
+      margin-bottom: 10px;" expand="full" size="large" [ngStyle]="global.boton_nuevo_v2()">
+      <ion-icon name="globe" item-start style="    margin-right: 10px;"></ion-icon><p>{{patrocinador.titulolink}}</p></ion-button>
+
+
+  </div>
+</ion-content>

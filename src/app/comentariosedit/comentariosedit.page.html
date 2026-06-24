@@ -1,0 +1,159 @@
+<ion-header [translucent]="true" [ngStyle]="global.cabecera_titulo()">
+  <ion-toolbar [ngStyle]="global.cabecera_titulo()">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="texto_titulo">{{ menu.titulo }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content padding>
+
+  <ion-list style="border: 1px solid #d9d9da;">
+    <ion-item-divider [ngStyle]="global.titulo1()">
+      Tipo
+    </ion-item-divider>
+    <!--<div >
+      <button *ngFor="let item of categorias" (click)="seleccionacategoria(item.clave)"  [ngStyle]="item.clave==evento.clavecategoria && global.boton_selec_backoffice()  || item.clave!=evento.clavecategoria && global.boton_noselec_backoffice()" style="border-radius: 5px;" ion-button small>{{item.descripcion}}</button>
+    
+    </div>  -->
+    <ion-grid>
+      <ion-row text-center>
+        <ion-col col-3 *ngFor="let item of categorias" (click)="seleccionacategoria(item.clave)">
+          <p [ngStyle]="item.clave == evento.clavecategoria 
+            ? global.boton_selec_backoffice() 
+            : global.boton_noselec_backoffice_gris()" style="border-radius: 5px;     font-size: large;
+            height: 100%; display: grid; align-items: center;text-align: center;">
+            {{ item.descripcion }}
+          </p>
+        </ion-col>
+
+      </ion-row>
+    </ion-grid>
+    <ion-item-divider [ngStyle]="global.titulo1()" style="    margin-top: 30px;">
+      Descripción
+    </ion-item-divider>
+    <ion-item>
+      <ion-textarea [ngStyle]="global.input_label()" type="text" [(ngModel)]="evento.descripcion" name="title">
+      </ion-textarea>
+    </ion-item>
+
+    <ion-item-divider [ngStyle]="global.titulo1()" style="    margin-top: 30px;">
+      Ubicación
+    </ion-item-divider>
+    <ion-grid style="text-align: center;">
+      <button ion-button style="background-color: #e7edef;color: #000;border-radius: 5px;    height: 60px;
+      font-size: 17px;
+      padding: 10px;"
+        *ngIf="ruta_mapa==''||ruta_mapa==null" (click)="getGeolocation()">
+
+        <div>Añadir tu ubicación</div>
+      </button>
+      <button ion-button style="background-color: #ef3d3d;color: #fff;border-radius: 5px;    height: 60px;
+      font-size: 17px;
+      padding: 10px;" *ngIf="ruta_mapa!=''&&ruta_mapa!=null"
+        (click)="deleteGeolocation()">
+
+        <div>Eliminar Ubicación</div>
+      </button>
+      <button ion-button style="background-color: #0a5471;color: #fff;border-radius: 5px;    height: 60px;
+      font-size: 17px;
+      padding: 10px;" *ngIf="ruta_mapa!=''&&ruta_mapa!=null"
+        (click)="irmapa()">
+
+        <div>Visualizar Ubicación</div>
+      </button>
+    </ion-grid>
+  </ion-list>
+
+  <ion-list style="border: 1px solid #d9d9da;">
+    <ion-item-divider [ngStyle]="global.titulo1()" style="    margin-top: 30px;">
+      Imagen
+    </ion-item-divider>
+    <div showWhen="android,ios">
+      <ion-item *ngIf="imagen" (click)="deletePhoto()">
+        <ion-thumbnail item-start style="margin-right: 15px;">
+          <img [src]="imagen">
+        </ion-thumbnail>
+        <h2 style="font-size: large;">Tamaño recomendado 400 x 400</h2>
+
+      </ion-item>
+      <ion-item *ngIf="!imagen" (click)="takePhoto()">
+        <ion-thumbnail item-start style="margin-right: 15px;">
+          <img src="assets/imgs/camera.png">
+        </ion-thumbnail>
+        <h2 style="font-size: large;">Tamaño recomendado 400 x 400</h2>
+
+      </ion-item>
+    </div>
+    <!--<ion-item hideWhen="android,ios" *ngIf="!imagen">
+
+      <div hideWhen="android,ios" class="box" text-center>
+        <input hidden type="file" name="file-5[]" id="file-5" class="inputfile inputfile-4"
+          (change)="handleFileSelect($event)" />
+        <label for="file-5" text-center text-center [ngStyle]="global.etiqueta_foto()">
+          <figure [ngStyle]="global.etiqueta_foto_figura()">
+            <ion-icon name="camera" style="    font-size: 2em;color:#fff"></ion-icon>
+          </figure> <span style="">Tamaño recomendadox 400 x 400</span>
+        </label>
+      </div>
+    </ion-item>-->
+
+    <!--<ion-item hideWhen="android,ios" *ngIf="imagen">
+      <div hideWhen="android,ios" class="box" text-center>
+        <img (click)="deletePhoto()" *ngIf="imagen" [src]="imagen" style="width: auto;max-height: 100px;padding-left: 0px;
+                    padding-right: 0px;border-radius: 10px;">
+      </div>
+    </ion-item>-->
+    <ion-item-divider *ngIf="evento.fechainicio" [ngStyle]="global.titulo1()">
+      Fecha
+    </ion-item-divider>
+    <p *ngIf="evento.fechainicio" style="margin-left: 10px;"> {{convierte(evento.fechainicio) | date: 'dd'}}
+      {{mes_fecha(convierte(evento.fechainicio))}} {{convierte(evento.fechainicio) | date: 'yyyy'}} -
+      {{convierte(evento.fechainicio) | date: 'HH:mm'}}</p>
+
+    <ion-item-divider [ngStyle]="global.titulo1()" style="    margin-top: 30px;">
+      Datos de contacto
+    </ion-item-divider>
+    <ion-item>
+      <ion-label [ngStyle]="global.etiqueta_label()" style="font-size: large;
+      color: rgb(36, 55, 70);
+      font-weight: bold;
+      min-width: 20%;">Nombre</ion-label>
+      <ion-input [ngStyle]="global.input_label()" type="text" [(ngModel)]="evento.nombre" name="title">
+      </ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label [ngStyle]="global.etiqueta_label()" style="font-size: large !important;
+      color: rgb(36, 55, 70);
+      font-weight: bold;
+      min-width: 20%;">Email</ion-label>
+      <ion-input [ngStyle]="global.input_label()" type="text" [(ngModel)]="evento.email" name="title"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label [ngStyle]="global.etiqueta_label()" style="font-size: large;
+      color: rgb(36, 55, 70);
+      font-weight: bold;
+      min-width: 20%;">Teléfono</ion-label>
+      <ion-input [ngStyle]="global.input_label()" type="text" [(ngModel)]="evento.telefono" name="title">
+      </ion-input>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
+
+<!------------------------------------>
+<ion-footer style="background-color: #efefef">
+  <ion-toolbar>
+    <ion-buttons end style="float: inline-end;">
+
+      <button ion-button (click)="agregaevento()" style="    padding: 10px;font-size: large;">Aceptar</button>
+
+      <button ion-button (click)="cerrar()" style="    padding: 10px;font-size: large;">Cancelar</button>
+
+    </ion-buttons>
+  </ion-toolbar>
+
+</ion-footer>

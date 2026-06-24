@@ -25,3 +25,15 @@
 #container a {
   text-decoration: none;
 }
+
+#background-content {
+  background: transparent !important;
+}
+
+.round-button {
+  display: flex;
+  flex-direction: column; /* Organiza el contenido verticalmente */
+  align-items: center; /* Centra los elementos horizontalmente */
+  justify-content: center; /* Centra los elementos verticalmente */
+  text-align: center; /* Asegura que el texto también esté centrado */
+}

@@ -1,0 +1,67 @@
+
+<ion-header [translucent]="true" [ngStyle]="global.cabecera_titulo()">
+  <ion-toolbar [ngStyle]="global.cabecera_titulo()">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="texto_titulo">{{ menu.titulo }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [ngStyle]="global.estilo_cuerpo()">
+
+
+
+
+  <div style="padding: 16px;">
+   
+    
+    <h2  style="padding-left:10px;" [ngStyle]="global.etiqueta_titulo_programa()">{{evento.titulo}}</h2>
+    <p  style="padding-left:10px;text-align: center" [ngStyle]="global.fuente_descripcion_corta()">{{evento.subtitulo}}
+    </p>
+    <p  style="padding-left:10px;text-align: center" [ngStyle]="global.fuente_descripcion_corta()">{{sala_descripcion}}
+    </p>
+    <div *ngIf="evento.imagen" class="box" text-center>
+      <img  *ngIf="evento.imagen" [src]="evento.imagen" style="width: 100%;padding-left: 0px;
+        padding-right: 0px;border-radius: 10px;">
+
+    </div>
+    <!-- <ion-item-divider class="etiqueta_titulo" text-wrap>
+      {{evento.titulo}}
+    </ion-item-divider>-->
+    <ion-item-divider [ngStyle]="global.titulo1()">
+      <font>{{extrae_dia(evento.fechainicio)}} {{convierte(evento.fechainicio) | date:'dd'}}
+        {{mes_fecha(convierte(evento.fechainicio))}}</font>
+      <font style="text-align: right; margin-left: auto;"> {{convierte(evento.fechainicio) | date: 'HH:mm'}} <font *ngIf="convierte_hora(evento.fechafin)>0"> - {{convierte(evento.fechafin) | date: 'HH:mm'}}
+      </font></font>
+    </ion-item-divider>
+   
+    <div padding style="padding-top:0px !important;">
+
+      <p [ngStyle]="global.fuente_descripcion_larga()" [innerHTML]="evento.texto"></p>
+
+    </div>
+    <div [ngStyle]="global.round_button1()">
+  
+      <div [ngStyle]="global.round_button1()">
+        <div style="margin-bottom: 100px !important;">
+          <button ion-button center *ngIf="evento.link" (click)="irlink(evento.link)"
+            [ngStyle]="global.boton_nuevo()">{{evento.titulolink}}</button>
+        </div>
+      </div>
+      </div>
+    <ion-list>
+     
+
+      
+  
+
+
+
+    </ion-list>
+  </div>
+ 
+
+</ion-content>

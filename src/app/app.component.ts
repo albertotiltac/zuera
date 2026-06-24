@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-
+import { StatusBar, Style } from '@capacitor/status-bar';
+import { Platform } from '@ionic/angular';
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
@@ -7,5 +8,17 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class AppComponent {
-  constructor() {}
+  constructor(private platform: Platform) {
+    this.initializeApp();
+  }
+
+  initializeApp() {
+    this.platform.ready().then(() => {
+      // Evita que la web se dibuje debajo de la status bar
+      StatusBar.setOverlaysWebView({ overlay: false });
+
+      // Opcional: cambia el estilo de la barra
+      StatusBar.setStyle({ style: Style.Dark });
+    });
+  }
 }

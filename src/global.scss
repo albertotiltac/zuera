@@ -25,6 +25,162 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
+
+@font-face {
+  font-family: "monserratr";
+  src: url("./assets/fonts/Montserrat-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+//FUENTE LATO
+@font-face {
+  font-family: "Lato_regular";
+  src: url("./assets/fonts/Lato-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "roboto";
+  src: url("./assets/fonts/roboto-light.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+//FUENTE LATO
+@font-face {
+  font-family: "calibri";
+  src: url("./assets/fonts/calibri.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "caligrafia";
+  src: url("./assets/fonts/caligrafia.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "ubuntu";
+  src: url("./assets/fonts/ubuntu.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "janda";
+  src: url("./assets/fonts/janda.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "glotona";
+  src: url("./assets/fonts/glotona.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "college";
+  src: url("./assets/fonts/college.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "debock";
+  src: url("./assets/fonts/debock.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "arial";
+  src: url("./assets/fonts/arial.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Helvetica";
+  src: url("./assets/fonts/Helvetica.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "sans-serif";
+  src: url("./assets/fonts/microsoft-sans-serif.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "barbaric";
+  src: url("./assets/fonts/barbaric.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "bebas";
+  src: url("./assets/fonts/bebas.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "hasteristicobold";
+  src: url("./assets/fonts/Hasteristicobold.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "hoftypeorgonlight";
+  src: url("./assets/fonts/HoftypeOrgonLight.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "trajanproregular";
+  src: url("./assets/fonts/TrajanProRegular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "yanoneKaffeesatzlight";
+  src: url("./assets/fonts/YanoneKaffeesatzLight.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "zowieyoe";
+  src: url("./assets/fonts/Zowieyoe.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "abel";
+  src: url("./assets/fonts/abel.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "glegoo";
+  src: url("./assets/fonts/glegoo.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "junge";
+  src: url("./assets/fonts/junge.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "poiretone";
+  src: url("./assets/fonts/poiretone.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "quicksand";
+  src: url("./assets/fonts/quicksand.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
 /**
  * Ionic Dark Mode
  * -----------------------------------------------------
@@ -35,3 +191,12 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+:root {
+    --ion-background-color:transparent !important; // Establecer el color de fondo predeterminado
+  }
+  
+
+  .alert-wrapper.sc-ion-alert-md {
+    --background: #fff  !important;
+}

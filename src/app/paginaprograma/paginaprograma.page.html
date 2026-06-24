@@ -1,0 +1,124 @@
+<ion-content [fullscreen]="true">
+
+  <ion-header [translucent]="true" [ngStyle]="global.cabecera_titulo()">
+    <ion-toolbar [ngStyle]="global.cabecera_titulo()">
+      <ion-buttons slot="start">
+        <ion-button (click)="goBack()">
+          <ion-icon name="arrow-back"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+      <ion-title class="texto_titulo">{{ menu.titulo }}</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-list *ngFor="let item of miprogramafiltro" style="margin-bottom:1px;">
+    <!--  {{cadenadia}}-->
+    <ion-list-header [ngStyle]="global.opcion_noseleccionada_separadia()" *ngIf="comprueba_dia(item.fechainicio)==0">
+      {{extrae_dia2(item.fechainicio)}}
+      {{convierte(item.fechainicio) | date: 'dd'}} {{mes_fecha(convierte(item.fechainicio))}}
+      {{convierte(item.fechainicio) | date: 'yy'}}
+      <!-- <h2>{{item.titulo}}</h2>-->
+    </ion-list-header>
+
+    <ion-item-sliding>
+
+
+      <ion-item [ngStyle]="global.separador_titulo()" *ngIf="item.estitulo==1">
+        <ion-label>
+          <div style="display:block"> </div>
+          <ion-grid [ngStyle]="global.quitar_espacio()">
+            <ion-row [ngStyle]="global.quitar_espacio()">
+              <ion-col col-3 [ngStyle]="global.quitar_espacio()" text-wrap>
+                <div ng-show="evento.horario >''" [ngStyle]="global.ancho_fecha_titulo2()">
+
+                  <p><b [ngStyle]="global.color_fecha_titulo1()">{{convierte(item.fechainicio)
+                      | date: 'HH:mm'}}</b><b [ngStyle]="global.color_fecha_titulo1()"
+                      *ngIf="convierte_hora(item.fechafin)>0">-{{convierte(item.fechafin)
+                      | date: 'HH:mm'}}
+                    </b></p>
+                </div>
+              </ion-col>
+              <ion-col col-9 [ngStyle]="global.quitar_espacio()">
+                <div [ngStyle]="global.color_fecha_titulo1()" text-wrap>
+                  {{item.titulo}}
+                  <!-- <h2>{{item.titulo}}</h2>-->
+                  <p [ngStyle]="global.color_fecha_texto1()"> {{item.subtitulo}}</p>
+
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-label>
+      </ion-item>
+      <ion-item [ngStyle]="global.separador_titulo2()" *ngIf="item.estitulo==2">
+        <ion-label>
+          <div style="display:block"> </div>
+          <ion-grid [ngStyle]="global.quitar_espacio()">
+            <ion-row [ngStyle]="global.quitar_espacio()">
+              <ion-col col-3 [ngStyle]="global.quitar_espacio()" text-wrap>
+                <div ng-show="evento.horario >''" [ngStyle]="global.ancho_fecha_titulo2()">
+
+                  <p [ngStyle]="global.color_fecha_titulo2()"><b
+                      [ngStyle]="global.color_fecha_titulo2()">{{convierte(item.fechainicio)
+                      | date: 'HH:mm'}}</b><b [ngStyle]="global.color_fecha_titulo2()"
+                      *ngIf="convierte_hora(item.fechafin)>0">-{{convierte(item.fechafin)
+                      | date: 'HH:mm'}}
+                    </b></p>
+                </div>
+              </ion-col>
+              <ion-col col-9 [ngStyle]="global.quitar_espacio()">
+                <div [ngStyle]="global.color_fecha_titulo2()" text-wrap>
+                  {{item.titulo}}
+                  <p [ngStyle]="global.color_fecha_texto2()"> {{item.subtitulo}}</p>
+                  <!-- <h2>{{item.titulo}}</h2>
+            <p> {{item.subtitulo}}</p>-->
+
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-label>
+      </ion-item>
+      <ion-item tappable (click)="irprograma(item)" *ngIf="item.estitulo==0" [ngStyle]="global.estilo_cuerpo_espacio()">
+
+        <ion-label>
+
+          <div style="display:block"> </div>
+          <ion-grid [ngStyle]="global.quitar_espacio()">
+
+            <ion-row [ngStyle]="global.quitar_espacio()">
+              <ion-col col-3 [ngStyle]="global.quitar_espacio()" text-wrap>
+                <!--<div *ngIf="item.estitulo==0">
+
+                  <p [ngStyle]="global.color_fecha_texto()"> {{convierte(item.fechainicio) | date: 'dd'}}
+                    {{mes_fecha(convierte(item.fechainicio))}}
+                  </p>
+                </div>-->
+                <div ng-show="evento.horario >''" style="margin: 4px 0 !important;">
+
+                  <p [ngStyle]="global.color_fecha_texto()"><b>{{convierte(item.fechainicio) | date: 'HH:mm'}}</b><b
+                      *ngIf="convierte_hora(item.fechafin)>0">-{{convierte(item.fechafin)
+                      | date: 'HH:mm'}}</b></p>
+                </div>
+              </ion-col>
+              <ion-col col-9 [ngStyle]="global.quitar_espacio()">
+                <div text-wrap>
+                  <h3 [ngStyle]="global.fuente_texto()">{{item.titulo}}</h3>
+                  <p [ngStyle]="global.fuente_texto2()">{{item.subtitulo}}</p>
+
+
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+
+
+
+
+        </ion-label>
+
+
+      </ion-item>
+
+    </ion-item-sliding>
+  </ion-list>
+</ion-content>

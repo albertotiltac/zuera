@@ -1,0 +1,35 @@
+<ion-header [translucent]="true" [ngStyle]="global.cabecera_titulo()">
+  <ion-toolbar [ngStyle]="global.cabecera_titulo()">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="texto_titulo">{{ menu.titulo }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content padding [ngStyle]="global.fuente_texto()">
+  <h2 style="padding-left:10px;" [ngStyle]="global.etiqueta_titulo()">{{documento.numero}} {{documento.titulo}}</h2>
+  <p>{{documento.subtitulo}}</p>
+  <ion-row>
+    <ion-col>
+        <div *ngIf="documento.imagen1" class="box" text-center>
+            <img (click)="downloadAndOpenPdf(2)" *ngIf="imagen1" [src]="imagen1" style="width: 100%;padding-left: 0px;
+              padding-right: 0px;border-radius: 10px;">
+    
+          </div>
+    </ion-col>
+
+  </ion-row>
+  <iframe *ngIf="documento.video" width="100%" height="315" [src]="trustedVideoUrl" frameborder="0" allowfullscreen></iframe>
+
+ 
+<ion-button expand="full" size="large" [ngStyle]="global.boton_nuevo_v2()" icon-start (click)="downloadAndOpenPdf(1)" *ngIf="documento.documento1">
+    <ion-icon name="document"></ion-icon> Descarga {{documento.numero}}</ion-button >
+
+<div padding style="padding-top:0px !important;">
+
+  <p [ngStyle]="global.fuente_descripcion_larga()" [innerHTML]="documento.texto"></p>
+
+</div>
+</ion-content>

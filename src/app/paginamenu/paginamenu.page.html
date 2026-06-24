@@ -1,0 +1,34 @@
+
+
+
+
+<ion-content [ngStyle]="global.estilo_cuerpo()" >
+  
+<ion-header [translucent]="true" [ngStyle]="global.cabecera_titulo()">
+  <ion-toolbar [ngStyle]="global.cabecera_titulo()">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="texto_titulo">{{ menu.titulo }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+  <div style="padding: 16px;">
+  
+  <!--<h1 class="fuente_texto_titulo">{{menu.titulo_pagina}}</h1>-->
+  <div align="center">
+    <img  *ngIf="menu.imagen_pagina" src="{{menu.imagen_paginan}}">
+  </div>
+  <p [ngStyle]="global.fuente_descripcion_larga()" [innerHTML]="menu.descripcion_pagina"></p>
+  <div [ngStyle]="global.round_button1()">
+
+    <div [ngStyle]="global.round_button1()">
+      <div style="margin-bottom: 100px !important;">
+        <button ion-button center *ngIf="menu.link" (click)="irlink(menu.link)" 
+          [ngStyle]="global.boton_nuevo()">{{menu.titulolink}}</button>
+      </div>
+    </div>
+    </div>
+  </div>
+</ion-content>
