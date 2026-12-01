@@ -21,6 +21,7 @@ export class MenuService {
       clavecongreso: clavecongreso,
       clavepadre: clave
     };
+    console.log('Parametros enviados:', parametros); // Agrega este log para depuración
 
     return this.http.post<any>(this.global.api + 'menu/listafiltro.php', parametros, { headers })
       .pipe(

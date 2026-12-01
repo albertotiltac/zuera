@@ -32,7 +32,7 @@ export class PaginanotificacionesPage implements OnInit {
   }
 
   carganumeronotificacionesdispositivo() {
-    this.notificacionesService.notificacionesdispositivo(192).subscribe((data) => {
+    this.notificacionesService.notificacionesdispositivo(195).subscribe((data) => {
       console.log(data);
       this.totalPage = data.length;
       console.log(this.totalPage);
@@ -41,7 +41,7 @@ export class PaginanotificacionesPage implements OnInit {
   }
 
   carganotificacionesdispositivo() {
-    this.notificacionesService.notificacionesdispositivopaginado(192,0).subscribe((data) => {
+    this.notificacionesService.notificacionesdispositivopaginado(195,0).subscribe((data) => {
       console.log(data);
       this.notificaciones = data;
     }

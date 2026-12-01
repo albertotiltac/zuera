@@ -14,11 +14,11 @@ export class HomePage {
   constructor(private router: Router,public menuservice:MenuService,public global:GlobalService) {}
   ngOnInit() {
     console.log('HomePage');
-    this.global.altacongresoclave(192).subscribe((data) => {
+    this.global.altacongresoclave(195).subscribe((data) => {
       console.log(data);
       this.global.congresoglobal = data[0];
       if( data[0].imgcabecera){
-        this.global.convierte(192, data[0].imgcabecera).subscribe(data => {
+        this.global.convierte(195, data[0].imgcabecera).subscribe(data => {
           console.log(data);
           this.global.congresoglobal.imgcabecera = data[0].imagen;
         });
@@ -26,7 +26,7 @@ export class HomePage {
       }
     }
     );
-    this.menuservice.allfiltro(192, 0).subscribe((data) => {
+    this.menuservice.allfiltro(195, 0).subscribe((data) => {
       this.items = data;
       console.log(data);
     }

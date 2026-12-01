@@ -22,7 +22,7 @@ public submenu:any;
       console.log(params);
      
       this.menup = params['menu'] ? JSON.parse(params['menu']) : null;
-      this.menuservice.allfiltro(192, this.menup.clave).subscribe((data) => {
+      this.menuservice.allfiltro(195, this.menup.clave).subscribe((data) => {
         this.submenu = data;
       }
       );

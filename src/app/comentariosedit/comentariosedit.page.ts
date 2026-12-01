@@ -101,7 +101,7 @@ export class ComentarioseditPage implements OnInit {
     console.log('**-*-*-*-*-*-');
     console.log(this.etiquetaseleccionada);
     console.log('*-*-*-*-*-*-*-');
-    this.comentariosservice.allcategorias(192).subscribe((data) => {
+    this.comentariosservice.allcategorias(195).subscribe((data) => {
       this.categorias = data;
 
     }
@@ -114,7 +114,7 @@ export class ComentarioseditPage implements OnInit {
     if (this.comprueba_campos()) {
       console.log('e2');
       this.evento.imagen = this.imagen;
-      this.evento.clavecongreso = 192;
+      this.evento.clavecongreso = 195;
       this.evento.clavedispositivo = this.global.guid;
       this.evento.fechainicio = new Date();
       this.comentariosservice.insert(this.evento).subscribe((data: { clave: any; }[]) => {

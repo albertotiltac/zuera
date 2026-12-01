@@ -32,7 +32,7 @@ export class DocumentosPage implements OnInit {
     console.log('**-*-*-*-*-*-');
     console.log(this.etiquetaseleccionada);
     console.log('*-*-*-*-*-*-*-');
-    this.documentosservice.all(192).subscribe((data) => {
+    this.documentosservice.all(195).subscribe((data) => {
       this.documentos = data;
 
     }

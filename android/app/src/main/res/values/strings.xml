@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">borjacomunicacion</string>
-    <string name="title_activity_main">borjacomunicacion</string>
-    <string name="package_name">com.tiltac.borjacomunicacion</string>
-    <string name="custom_url_scheme">com.tiltac.borjacomunicacion</string>
+    <string name="app_name">Zuera</string>
+    <string name="title_activity_main">Zuera</string>
+    <string name="package_name">com.tiltac.zuera</string>
+    <string name="custom_url_scheme">com.tiltac.zuera</string>
 </resources>

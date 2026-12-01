@@ -29,7 +29,7 @@ export class PaginaprogramaPage implements OnInit {
   }
 
   carga_programa() {
-    this.programaservice.all(192).subscribe((data) => {
+    this.programaservice.all(195).subscribe((data) => {
       console.log(data);
       this.miprogramafiltro = data;
     }

@@ -26,7 +26,7 @@ public mispatrocinadores: any;
   }
 
   carga_patrocinadores() {
-    this.patrocinadoresservice.all(192).subscribe((data) => {
+    this.patrocinadoresservice.all(195).subscribe((data) => {
       console.log(data);
       this.mispatrocinadores = data;
     }

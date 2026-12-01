@@ -28,10 +28,10 @@ export class GlobalService {
    public espwa = true;
    //CLAVE INTERNA DEL CONGRESO EN CASO DE SER APP ESPECIFICA EJEM serau->public aplicacion=146;
    //public aplicacion = 191;
-   public aplicacion = 192;
-   public bbdd = "borjacomunicacion2020.db";
+   public aplicacion = 195;
+   public bbdd = "zueracomunicacion2020.db";
    //CLAVE APP TABLA APLICACIONES
-   public cod_aplicacion = 4;
+   public cod_aplicacion = 5;
    public version_app=1;
    public notificacionespendientes = 0;
    

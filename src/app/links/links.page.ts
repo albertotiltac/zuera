@@ -34,7 +34,7 @@ export class LinksPage implements OnInit {
      console.log('**-*-*-*-*-*-');
      console.log(this.etiquetaseleccionada);
      console.log('*-*-*-*-*-*-*-');
-     this.linksservice.all(192).subscribe((data) => {
+     this.linksservice.all(195).subscribe((data) => {
        this.mislinks = data;
  
      }

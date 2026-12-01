@@ -190,10 +190,20 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */
 
+/* Forzamos siempre el tema claro, aunque el movil este en modo nocturno */
 :root {
+    color-scheme: light only;
     --ion-background-color:transparent !important; // Establecer el color de fondo predeterminado
+  }
+
+/* El fondo real de la app: al ser los ion-content transparentes, sin esto
+   el WebView de Android pinta su fondo negro en modo nocturno */
+html,
+body,
+ion-app {
+    background-color: #fff !important;
   }
   
 

@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.tiltac.borjacomunicacion',
-  appName: 'borjacomunicacion',
+  appId: 'com.tiltac.zuera',
+  appName: 'Zuera',
   webDir: 'www',
   
 };
