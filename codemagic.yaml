@@ -56,4 +56,6 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        # Sin envío a revisión beta externa: las builds quedan disponibles
+        # para probadores internos y para enviar a la App Store.
+        submit_to_testflight: false
