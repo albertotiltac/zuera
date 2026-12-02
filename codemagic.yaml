@@ -1,0 +1,55 @@
+# Compilación de la app iOS de Zuera en Codemagic (no hace falta Mac).
+# Requisito: en Codemagic > Team settings > Integrations > Developer Portal,
+# añadir la clave API de App Store Connect con el nombre "zuera_asc".
+
+workflows:
+  ios-zuera:
+    name: Zuera iOS (TestFlight)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: zuera_asc
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: MAMELSOFT.Zuera
+      vars:
+        XCODE_WORKSPACE: ios/App/App.xcworkspace
+        XCODE_SCHEME: App
+      node: 20.19.4
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Instalar dependencias npm
+        script: npm ci
+
+      - name: Compilar la web (Angular)
+        script: npm run build
+
+      - name: Sincronizar Capacitor con iOS
+        script: npx cap sync ios
+
+      - name: Configurar la firma
+        script: xcode-project use-profiles
+
+      - name: Número de build
+        # La versión (3.1.0) se fija en el proyecto; el número de build
+        # es el contador de Codemagic, así siempre sube.
+        script: |
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/g" \
+            ios/App/App.xcodeproj/project.pbxproj
+
+      - name: Generar el .ipa
+        script: |
+          xcode-project build-ipa \
+            --workspace "$CM_BUILD_DIR/$XCODE_WORKSPACE" \
+            --scheme "$XCODE_SCHEME"
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
